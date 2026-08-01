@@ -49,37 +49,38 @@
           </linearGradient></defs>
         </svg>
 
-        <div class="flow">
-          <div class="flow-step reveal">
-            <div class="flow-num">1</div>
-            <div class="flow-body">
-              <h3>Bring all your assets together</h3>
-              <p>Open the calculator and enter every source of money you have: checking, provident fund for investment, pension, study fund, money market fund, bank deposit, self-managed trading account, and even real estate or cash. Add as many rows as you like and give each one its own name.</p>
+        <!-- Steps orbit: 3 steps around a progress ring. Without JS it's a readable list. -->
+        <div class="steps-orbit" id="steps-orbit">
+          <div class="so-ring">
+            <svg class="so-track" viewBox="0 0 220 220" aria-hidden="true">
+              <circle class="so-bg" cx="110" cy="110" r="92" fill="none"/>
+              <circle class="so-fill" cx="110" cy="110" r="92" fill="none"/>
+            </svg>
+            <div class="so-center">
+              <span class="so-center-label">Step</span>
+              <span class="so-center-num">1</span>
+              <span class="so-center-total">of 3</span>
             </div>
           </div>
 
-          <div class="flow-arrow reveal" aria-hidden="true">
-            <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="url(#icoGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-          </div>
+          <ol class="so-list">
+            <li class="so-item">
+              <h3><span class="so-badge">1</span> Bring all your assets together</h3>
+              <p class="so-d">Open the calculator and enter every source of money you have: checking, provident fund for investment, pension, study fund, money market fund, bank deposit, self-managed trading account, and even real estate or cash. Add as many rows as you like and give each one its own name.</p>
+            </li>
+            <li class="so-item">
+              <h3><span class="so-badge">2</span> Watch the picture take shape</h3>
+              <p class="so-d">The moment you enter an amount, your total net worth and the donut chart update instantly. Each asset gets a color and a proportional slice, so you can clearly see what most of your wealth rests on – and what takes up too little space.</p>
+            </li>
+            <li class="so-item">
+              <h3><span class="so-badge">3</span> Gain perspective</h3>
+              <p class="so-d">The visual picture turns scattered numbers into one clear understanding. Now you can ask the right questions: Am I too liquid? Is my retirement saving enough? Where should I diversify? This is the starting point for every good financial decision.</p>
+            </li>
+          </ol>
 
-          <div class="flow-step reveal">
-            <div class="flow-num">2</div>
-            <div class="flow-body">
-              <h3>Watch the picture take shape</h3>
-              <p>The moment you enter an amount, your total net worth and the donut chart update instantly. Each asset gets a color and a proportional slice, so you can clearly see what most of your wealth rests on – and what takes up too little space.</p>
-            </div>
-          </div>
-
-          <div class="flow-arrow reveal" aria-hidden="true">
-            <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="url(#icoGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-          </div>
-
-          <div class="flow-step reveal">
-            <div class="flow-num">3</div>
-            <div class="flow-body">
-              <h3>Gain perspective</h3>
-              <p>The visual picture turns scattered numbers into one clear understanding. Now you can ask the right questions: Am I too liquid? Is my retirement saving enough? Where should I diversify? This is the starting point for every good financial decision.</p>
-            </div>
+          <div class="so-nav">
+            <button class="so-prev" type="button" aria-label="Previous step">‹</button>
+            <button class="so-next" type="button" aria-label="Next step">›</button>
           </div>
         </div>
 

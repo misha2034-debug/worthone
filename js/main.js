@@ -137,4 +137,54 @@ document.addEventListener("DOMContentLoaded", () => {
     const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduceMotion) auto = setInterval(() => setActive((active + 1) % N), 3600);
   }
+
+  /* --- מסלול השלבים ב"איך זה עובד" ---
+     3 שלבים סביב טבעת התקדמות. בלי JS הרשימה נשארת קריאה במלואה. */
+  const orbit = document.getElementById("steps-orbit");
+  if (orbit) {
+    const items = [...orbit.querySelectorAll(".so-item")];
+    const ring = orbit.querySelector(".so-ring");
+    const fill = orbit.querySelector(".so-fill");
+    const centerNum = orbit.querySelector(".so-center-num");
+    const N = items.length;
+    const R = 92, C = 2 * Math.PI * R;
+    fill.setAttribute("stroke-dasharray", C.toFixed(1));
+    fill.style.strokeDashoffset = C.toFixed(1);   // מתחיל ריק, מתמלא בהתקדמות
+
+    // בונים צומת ממוספר לכל שלב, ממוקם על הטבעת (12 בשעון, ואז כל 120°)
+    const nodes = items.map((item, j) => {
+      const a = (-90 + j * (360 / N)) * Math.PI / 180;
+      const b = document.createElement("button");
+      b.className = "so-node";
+      b.type = "button";
+      b.textContent = j + 1;
+      b.style.left = ((110 + R * Math.cos(a)) / 220 * 100).toFixed(2) + "%";
+      b.style.top = ((110 + R * Math.sin(a)) / 220 * 100).toFixed(2) + "%";
+      b.setAttribute("aria-label", item.querySelector("h3").textContent.trim());
+      b.addEventListener("click", () => { stopAuto(); setStep(j); });
+      ring.appendChild(b);
+      return b;
+    });
+
+    let step = -1, auto = null;
+    function stopAuto() { if (auto) { clearInterval(auto); auto = null; } }
+    function setStep(i) {
+      if (i === step) return;
+      step = i;
+      items.forEach((it, k) => it.classList.toggle("active", k === i));
+      nodes.forEach((n, k) => { n.classList.toggle("active", k === i); n.classList.toggle("done", k < i); });
+      centerNum.textContent = i + 1;
+      fill.style.strokeDashoffset = (C * (1 - (i + 1) / N)).toFixed(1);
+    }
+
+    orbit.querySelector(".so-prev").addEventListener("click", () => { stopAuto(); setStep((step - 1 + N) % N); });
+    orbit.querySelector(".so-next").addEventListener("click", () => { stopAuto(); setStep((step + 1) % N); });
+    orbit.addEventListener("mouseenter", stopAuto);
+    orbit.addEventListener("pointerdown", stopAuto);
+
+    orbit.classList.add("so-ready");
+    setStep(0);
+    const reduceOrbit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceOrbit) auto = setInterval(() => setStep((step + 1) % N), 3400);
+  }
 });

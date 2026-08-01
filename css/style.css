@@ -708,3 +708,76 @@ html[dir="ltr"] .prose ol { padding-inline-start: 22px; }
 @media (prefers-reduced-motion: reduce) {
   .bw-seg, .bw-center-ico, .bw-item, .bw-ico { transition: none; }
 }
+
+/* =========================================================
+   מסלול השלבים ב"איך זה עובד" (how-it-works.html)
+   בלי JS: רשימה קריאה. עם JS (.so-ready): טבעת + שלב פעיל מתחלף.
+   ========================================================= */
+.steps-orbit { display: grid; grid-template-columns: 1fr; gap: 26px; align-items: center; max-width: 900px; margin-inline: auto; }
+.so-ring { display: none; }
+.steps-orbit.so-ready { grid-template-columns: 300px 1fr; gap: 56px; }
+.steps-orbit.so-ready .so-ring { display: block; position: relative; width: 100%; max-width: 300px; aspect-ratio: 1; margin-inline: auto; }
+
+.so-track { width: 100%; height: auto; display: block; }
+.so-bg { stroke: var(--line); stroke-width: 10; }
+.so-fill {
+  stroke: var(--blue); stroke-width: 10; stroke-linecap: round;
+  transform-box: view-box; transform-origin: 110px 110px; transform: rotate(-90deg);
+  transition: stroke-dashoffset .55s ease;
+}
+
+.so-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
+.so-center-label, .so-center-total { font-size: .82rem; color: var(--muted); }
+.so-center-num {
+  font-size: 3.1rem; font-weight: 800; line-height: 1.05;
+  background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.so-node {
+  position: absolute; transform: translate(-50%, -50%);
+  width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--line);
+  background: #fff; color: var(--muted); font-family: inherit; font-weight: 800; font-size: 1.05rem;
+  cursor: pointer; display: grid; place-items: center; z-index: 2;
+  transition: transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.so-node:hover { border-color: var(--blue); color: var(--blue); }
+.so-node.done { background: var(--gradient); border-color: transparent; color: #fff; }
+.so-node.active {
+  background: var(--gradient); border-color: transparent; color: #fff;
+  transform: translate(-50%, -50%) scale(1.18); box-shadow: 0 8px 20px -6px rgba(79,70,229,.5);
+}
+.so-node:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+.so-list { list-style: none; margin: 0; padding: 0; }
+.so-item h3 { display: flex; align-items: center; gap: 12px; font-size: 1.3rem; margin-bottom: 10px; }
+.so-badge {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; flex: 0 0 auto;
+  background: var(--gradient); color: #fff; font-size: .95rem; font-weight: 800;
+}
+.so-d { color: var(--muted); font-size: 1.06rem; line-height: 1.75; margin: 0; }
+
+/* מצב מופעל: רק השלב הפעיל מוצג, והמספר עובר לטבעת */
+.steps-orbit.so-ready .so-item { display: none; }
+.steps-orbit.so-ready .so-item.active { display: block; animation: so-fade .4s ease; }
+.steps-orbit.so-ready .so-item h3 { font-size: 1.55rem; }
+.steps-orbit.so-ready .so-badge { display: none; }
+@keyframes so-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.so-nav { display: none; gap: 12px; justify-content: center; margin-top: 22px; }
+.steps-orbit.so-ready .so-nav { display: flex; }
+.so-nav button {
+  width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--line);
+  background: #fff; color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer;
+  transition: border-color .2s ease, color .2s ease;
+}
+.so-nav button:hover { border-color: var(--blue); color: var(--blue); }
+.so-nav button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+@media (max-width: 820px) {
+  .steps-orbit.so-ready { grid-template-columns: 1fr; gap: 22px; }
+  .steps-orbit.so-ready .so-ring { max-width: 240px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .so-fill, .so-node, .so-nav button { transition: none; }
+  .steps-orbit.so-ready .so-item.active { animation: none; }
+}

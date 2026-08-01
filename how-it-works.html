@@ -49,37 +49,38 @@
           </linearGradient></defs>
         </svg>
 
-        <div class="flow">
-          <div class="flow-step reveal">
-            <div class="flow-num">1</div>
-            <div class="flow-body">
-              <h3>מרכזים את כל הנכסים</h3>
-              <p>פותחים את המחשבון ומזינים כל מקור כספי שיש לכם: עובר ושב, קופת גמל להשקעה, פנסיה, קרן השתלמות, קרן כספית, פיקדון בנקאי, חשבון מסחר עצמאי, ואפילו נדל״ן או מזומן. אפשר להוסיף כמה שורות שרוצים ולתת לכל אחת שם משלה.</p>
+        <!-- מסלול השלבים: 3 שלבים סביב טבעת התקדמות. בלי JS זו רשימה קריאה. -->
+        <div class="steps-orbit" id="steps-orbit">
+          <div class="so-ring">
+            <svg class="so-track" viewBox="0 0 220 220" aria-hidden="true">
+              <circle class="so-bg" cx="110" cy="110" r="92" fill="none"/>
+              <circle class="so-fill" cx="110" cy="110" r="92" fill="none"/>
+            </svg>
+            <div class="so-center">
+              <span class="so-center-label">שלב</span>
+              <span class="so-center-num">1</span>
+              <span class="so-center-total">מתוך 3</span>
             </div>
           </div>
 
-          <div class="flow-arrow reveal" aria-hidden="true">
-            <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="url(#icoGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-          </div>
+          <ol class="so-list">
+            <li class="so-item">
+              <h3><span class="so-badge">1</span> מרכזים את כל הנכסים</h3>
+              <p class="so-d">פותחים את המחשבון ומזינים כל מקור כספי שיש לכם: עובר ושב, קופת גמל להשקעה, פנסיה, קרן השתלמות, קרן כספית, פיקדון בנקאי, חשבון מסחר עצמאי, ואפילו נדל״ן או מזומן. אפשר להוסיף כמה שורות שרוצים ולתת לכל אחת שם משלה.</p>
+            </li>
+            <li class="so-item">
+              <h3><span class="so-badge">2</span> רואים את התמונה מתגבשת</h3>
+              <p class="so-d">ברגע שמזינים סכום, ההון העצמי הכולל וגרף העוגה מתעדכנים מיד. כל נכס מקבל צבע וחלק יחסי בגרף, כך שרואים בבירור על מה נשען רוב ההון שלכם – ומה תופס מעט מדי מקום.</p>
+            </li>
+            <li class="so-item">
+              <h3><span class="so-badge">3</span> מקבלים פרספקטיבה</h3>
+              <p class="so-d">התמונה הוויזואלית הופכת מספרים מפוזרים להבנה אחת ברורה. עכשיו אפשר לשאול את השאלות הנכונות: האם אני נזיל מדי? האם החיסכון הפנסיוני מספק? מאיפה כדאי לגוון? זו נקודת הפתיחה לכל החלטה פיננסית טובה.</p>
+            </li>
+          </ol>
 
-          <div class="flow-step reveal">
-            <div class="flow-num">2</div>
-            <div class="flow-body">
-              <h3>רואים את התמונה מתגבשת</h3>
-              <p>ברגע שמזינים סכום, ההון העצמי הכולל וגרף העוגה מתעדכנים מיד. כל נכס מקבל צבע וחלק יחסי בגרף, כך שרואים בבירור על מה נשען רוב ההון שלכם – ומה תופס מעט מדי מקום.</p>
-            </div>
-          </div>
-
-          <div class="flow-arrow reveal" aria-hidden="true">
-            <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="url(#icoGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-          </div>
-
-          <div class="flow-step reveal">
-            <div class="flow-num">3</div>
-            <div class="flow-body">
-              <h3>מקבלים פרספקטיבה</h3>
-              <p>התמונה הוויזואלית הופכת מספרים מפוזרים להבנה אחת ברורה. עכשיו אפשר לשאול את השאלות הנכונות: האם אני נזיל מדי? האם החיסכון הפנסיוני מספק? מאיפה כדאי לגוון? זו נקודת הפתיחה לכל החלטה פיננסית טובה.</p>
-            </div>
+          <div class="so-nav">
+            <button class="so-prev" type="button" aria-label="שלב קודם">‹</button>
+            <button class="so-next" type="button" aria-label="שלב הבא">›</button>
           </div>
         </div>
 
