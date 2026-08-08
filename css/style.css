@@ -158,31 +158,13 @@ img, svg { max-width: 100%; }
 .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
 .hero-visual { display: flex; justify-content: center; }
 .hero-viz {
-  width: 100%; max-width: 400px; min-height: 360px;
+  width: 100%; max-width: 400px; aspect-ratio: 1;
   background: linear-gradient(160deg, #ffffff, #f3f0ff);
   border: 1px solid var(--line); border-radius: 28px;
   box-shadow: var(--shadow);
-  display: grid; place-items: center; padding: 32px 30px;
+  display: grid; place-items: center; padding: 30px;
 }
 .hero-viz svg { width: 100%; height: auto; }
-
-/* הדגמה חיה: עוגת הון עצמי שהנתונים שלה מתחלפים */
-.hero-demo { display: flex; flex-direction: column; align-items: center; gap: 20px; width: 100%; }
-.hd-chart { position: relative; width: 100%; max-width: 210px; }
-.hd-svg { width: 100%; height: auto; display: block; }
-.hd-seg { transition: stroke-dasharray .6s ease, stroke-dashoffset .6s ease, stroke .5s ease; }
-.hd-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
-.hd-label { font-size: .8rem; color: var(--muted); }
-.hd-total { font-size: 1.5rem; font-weight: 800; color: var(--ink); direction: ltr; font-variant-numeric: tabular-nums; }
-.hd-legend {
-  list-style: none; margin: 0; padding: 0; width: 100%; max-width: 300px;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px;
-}
-.hd-legend li { display: flex; align-items: center; gap: 7px; font-size: .86rem; }
-.hd-dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
-.hd-name { color: var(--ink); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hd-pct { color: var(--muted); direction: ltr; font-variant-numeric: tabular-nums; }
-@media (prefers-reduced-motion: reduce) { .hd-seg { transition: none; } }
 
 /* אנימציית הוויזואל בדף הבית — סיבוב איטי ואלגנטי של הטבעת + ריחוף עדין של הנקודות.
    הספרה ₪ במרכז נשארת יציבה. */
