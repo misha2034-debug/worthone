@@ -60,6 +60,66 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  /* --- הדגמה חיה ב-hero: עוגת הון עצמי שהנתונים שלה מתחלפים ---
+     בלי JS נשאר תרחיש הפתיחה הסטטי שב-HTML. */
+  const heroDemo = document.getElementById("hero-demo");
+  if (heroDemo) {
+    const segs = [...heroDemo.querySelectorAll(".hd-seg")];
+    const totalEl = heroDemo.querySelector(".hd-total");
+    const legend = heroDemo.querySelector(".hd-legend");
+    const COL = ["#4f46e5", "#14b8a6", "#f59e0b", "#ec4899"];
+    const R = 74, C = 2 * Math.PI * R;
+    // כל תרחיש: שם וסכום לכל נכס. הצבע נקבע לפי מיקום (יציב בין תרחישים).
+    const heroLang = document.documentElement.lang === "en" ? "en" : "he";
+    const scenarios = {
+      he: [
+        [["עובר ושב", 18000], ["קרן השתלמות", 32000], ["קרן פנסיה", 55000], ["חשבון מסחר", 35000]],
+        [["קרן כספית", 60000], ["קופת גמל", 90000], ["קרן פנסיה", 140000], ["חשבון מסחר", 110000]],
+        [["עובר ושב", 40000], ["קרן השתלמות", 120000], ["קרן פנסיה", 300000], ["חשבון מסחר", 240000]],
+      ],
+      en: [
+        [["Checking", 18000], ["Study fund", 32000], ["Pension", 55000], ["Trading", 35000]],
+        [["Money market", 60000], ["Provident", 90000], ["Pension", 140000], ["Trading", 110000]],
+        [["Checking", 40000], ["Study fund", 120000], ["Pension", 300000], ["Trading", 240000]],
+      ],
+    }[heroLang];
+    const fmt = (n) => "₪" + Math.round(n).toLocaleString("en-US");
+    let idx = 0, curTotal = 140000, auto = null, raf = null;
+
+    function render(scn) {
+      const total = scn.reduce((s, x) => s + x[1], 0);
+      let off = 0;
+      scn.forEach((it, i) => {
+        const len = it[1] / total * C;
+        segs[i].setAttribute("stroke", COL[i]);
+        segs[i].setAttribute("stroke-dasharray", len.toFixed(2) + " " + (C - len).toFixed(2));
+        segs[i].setAttribute("stroke-dashoffset", (-off).toFixed(2));
+        off += len;
+      });
+      legend.innerHTML = scn
+        .map((it, i) => ({ name: it[0], pct: Math.round(it[1] / total * 100), col: COL[i] }))
+        .sort((a, b) => b.pct - a.pct)
+        .map((r) => `<li><span class="hd-dot" style="background:${r.col}"></span><span class="hd-name">${r.name}</span><span class="hd-pct">${r.pct}%</span></li>`)
+        .join("");
+      // ספירה עולה של הסכום, מהערך הקודם לחדש
+      cancelAnimationFrame(raf);
+      const from = curTotal, to = total, t0 = performance.now(), dur = 750;
+      const tick = (t) => {
+        const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        totalEl.textContent = fmt(from + (to - from) * e);
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      curTotal = total;
+    }
+
+    const reduceHero = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceHero) {
+      auto = setInterval(() => { idx = (idx + 1) % scenarios.length; render(scenarios[idx]); }, 4200);
+      heroDemo.addEventListener("mouseenter", () => { if (auto) { clearInterval(auto); auto = null; } });
+    }
+  }
+
   /* --- גלגל היתרונות בדף הבית ---
      בונה עוגה מפוצלת ל-6 פלחים מעל הרשימה שכבר קיימת ב-HTML.
      בלי JS הרשימה נשארת קריאה במלואה — הגרף הוא שכבת שיפור בלבד. */
