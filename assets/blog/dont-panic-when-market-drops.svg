@@ -1,0 +1,17 @@
+<svg width="1200" height="420" viewBox="0 0 1200 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="איך לא להיבהל כשהשוק יורד">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#bg)"/>
+  <g fill="#ffffff">
+    <circle cx="1050" cy="90" r="140" opacity="0.08"/>
+    <circle cx="150" cy="360" r="120" opacity="0.08"/>
+    <circle cx="945" cy="360" r="60" opacity="0.10"/>
+    <circle cx="255" cy="80" r="30" opacity="0.12"/>
+  </g>
+  <g transform="translate(548 118) scale(7.5)" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+  </g>
+</svg>
