@@ -12,7 +12,7 @@ const DEFAULT_ASSETS = [
   { name: "עובר ושב", amount: "" },
   { name: "קופת גמל להשקעה", amount: "" },
   { name: "קרן פנסיה", amount: "" },
-  { name: "קרן כספית", amount: "" },
+  { name: "תיק אחזקות בבנק", amount: "" },
   { name: "פיקדון בנקאי", amount: "" },
   { name: "חשבון מסחר עצמאי", amount: "" },
 ];
