@@ -3,23 +3,28 @@
    כל הצבעים, הגופנים והפריסה מוגדרים כאן במקום אחד.
    ========================================================= */
 
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap');
+
 /* --- משתני צבע (Design Tokens) ---
    שינוי כאן = שינוי בכל האתר. זה הכוח של CSS Variables. */
 :root {
-  --blue: #4f46e5;          /* כחול-אינדיגו ראשי */
-  --purple: #7c3aed;        /* סגול */
-  --blue-dark: #4338ca;
-  --gradient: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+  --blue: #2563eb;          /* כחול ראשי */
+  --purple: #1d4ed8;        /* נשמר השם — כעת כחול כהה, כדי שכל התלויות יישארו בגוון */
+  --blue-dark: #1d4ed8;
+  --gradient: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
 
-  --ink: #1e293b;           /* צבע טקסט ראשי (כמעט שחור) */
-  --muted: #64748b;         /* טקסט משני, אפרפר */
-  --line: #e2e8f0;          /* קווי הפרדה עדינים */
+  --ink: #111827;           /* צבע טקסט ראשי (כמעט שחור) */
+  --muted: #5b6676;         /* טקסט משני, אפרפר */
+  --line: #e6e8ec;          /* קווי הפרדה דקים */
   --bg: #ffffff;            /* רקע לבן */
-  --bg-soft: #f8fafc;       /* רקע תכלת-לבנבן עדין לאזורים */
+  --bg-soft: #f5f7fb;       /* רקע קריר-עדין לאזורים */
 
-  --radius: 16px;           /* עיגול פינות אחיד */
-  --shadow: 0 10px 30px -12px rgba(79, 70, 229, 0.25);
+  --radius: 7px;            /* פינות חדות ומעודנות */
+  --shadow: 0 1px 2px rgba(17,24,39,.04), 0 18px 34px -24px rgba(17,24,39,.22);
   --maxw: 1120px;           /* רוחב תוכן מקסימלי */
+
+  --display: 'Frank Ruhl Libre', Georgia, 'Times New Roman', serif;  /* פונט ראווה לכותרות */
+  --sans: 'Assistant', 'Heebo', system-ui, 'Segoe UI', Arial, sans-serif; /* פונט גוף וממשק */
 }
 
 /* --- איפוס בסיסי --- */
@@ -28,7 +33,7 @@
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: "Heebo", system-ui, "Segoe UI", Arial, sans-serif;
+  font-family: var(--sans);
   color: var(--ink);
   background: var(--bg);
   line-height: 1.7;
@@ -41,6 +46,11 @@ a { color: var(--blue); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 img, svg { max-width: 100%; }
+
+/* כותרות בפונט ראווה (סריף) — יוצר היררכיה טיפוגרפית אמיתית מול הגוף הסאנס */
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+/* מספרים מיושרים לעמודות (tabular) — פרט "מוצרי" קטן שעושה הבדל */
+.net-worth-value, .metric-val, .amount, .hamt, .bar-val, .lg-pct { font-variant-numeric: tabular-nums; }
 
 /* עוטף מרכזי שמגביל רוחב וממרכז תוכן */
 .container {
@@ -105,11 +115,11 @@ img, svg { max-width: 100%; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
   font-family: inherit; font-weight: 700; font-size: 1rem;
-  padding: 12px 22px; border-radius: 12px; border: 0;
-  cursor: pointer; transition: transform .12s ease, box-shadow .12s ease;
+  padding: 12px 22px; border-radius: var(--radius); border: 0;
+  cursor: pointer; transition: transform .12s ease, box-shadow .12s ease, background .15s ease;
 }
-.btn-primary { background: var(--gradient); color: #fff; box-shadow: var(--shadow); }
-.btn-primary:hover { transform: translateY(-2px); text-decoration: none; color: #fff; }
+.btn-primary { background: var(--gradient); color: #fff; box-shadow: 0 1px 2px rgba(37,99,235,.28); }
+.btn-primary:hover { transform: translateY(-1px); text-decoration: none; color: #fff; }
 .btn-ghost { background: #fff; color: var(--blue); border: 1.5px solid var(--line); }
 .btn-ghost:hover { border-color: var(--blue); text-decoration: none; }
 .btn-lg { padding: 15px 30px; font-size: 1.08rem; }
@@ -118,10 +128,9 @@ img, svg { max-width: 100%; }
    HERO — אזור הפתיחה של דף הבית
    ========================================================= */
 .hero {
-  background:
-    radial-gradient(1000px 500px at 80% -10%, rgba(124,58,237,.12), transparent),
-    radial-gradient(900px 500px at 10% 0%, rgba(79,70,229,.12), transparent);
-  padding: 80px 0 70px;
+  background: linear-gradient(180deg, var(--bg-soft) 0%, #ffffff 72%);
+  border-bottom: 1px solid var(--line);
+  padding: 84px 0 64px;
 }
 .hero h1 {
   font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800;
@@ -159,12 +168,21 @@ img, svg { max-width: 100%; }
 .hero-visual { display: flex; justify-content: center; }
 .hero-viz {
   width: 100%; max-width: 400px; aspect-ratio: 1;
-  background: linear-gradient(160deg, #ffffff, #f3f0ff);
-  border: 1px solid var(--line); border-radius: 28px;
+  background: #ffffff;
+  border: 1px solid var(--line); border-radius: 14px;
   box-shadow: var(--shadow);
   display: grid; place-items: center; padding: 30px;
 }
 .hero-viz svg { width: 100%; height: auto; }
+
+/* צביעת גרף ה-hero בגוון הכחול (דריסת הצבעים המוטמעים ב-SVG, בלי לגעת ב-HTML) */
+.hero-viz svg text { fill: var(--blue); }
+.hero-viz .dot-a { fill: #2563eb; }
+.hero-viz .dot-b { fill: #93c5fd; }
+.hero-ring circle:nth-of-type(1) { stroke: #1d4ed8; }
+.hero-ring circle:nth-of-type(2) { stroke: #2563eb; }
+.hero-ring circle:nth-of-type(3) { stroke: #60a5fa; }
+.hero-ring circle:nth-of-type(4) { stroke: #93c5fd; }
 
 /* אנימציית הוויזואל בדף הבית — סיבוב איטי ואלגנטי של הטבעת + ריחוף עדין של הנקודות.
    הספרה ₪ במרכז נשארת יציבה. */
@@ -177,7 +195,7 @@ img, svg { max-width: 100%; }
 .hero-viz .dot-a { animation: hero-bob 6s ease-in-out infinite; }
 .hero-viz .dot-b { animation: hero-bob 7.5s ease-in-out infinite .8s; }
 .hero-viz { transition: transform .35s ease, box-shadow .35s ease; }
-.hero-viz:hover { transform: translateY(-5px); box-shadow: 0 20px 40px -18px rgba(79,70,229,.4); }
+.hero-viz:hover { transform: translateY(-5px); box-shadow: 0 24px 44px -24px rgba(17,24,39,.28); }
 @media (prefers-reduced-motion: reduce) {
   .hero-ring, .hero-viz .dot-a, .hero-viz .dot-b { animation: none; }
 }
@@ -191,15 +209,18 @@ section { padding: 70px 0; }
 .section-head h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 800; margin-bottom: 14px; }
 .section-head p { color: var(--muted); font-size: 1.1rem; }
 .eyebrow {
-  display: inline-block; font-weight: 700; font-size: .85rem;
-  color: var(--purple); letter-spacing: 1px; text-transform: uppercase;
-  margin-bottom: 12px;
+  display: inline-flex; align-items: center; gap: 10px;
+  font-weight: 700; font-size: .8rem; color: var(--blue);
+  letter-spacing: .04em; text-transform: uppercase; margin-bottom: 14px;
 }
+/* קו קצר לפני הקיקר — פרט עריכתי שמסמן תווית מקטע */
+.eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--blue); opacity: .55; }
 /* גרסה מוגדלת ומודגשת של ה-eyebrow (לכותרות מקטע בולטות) */
 .eyebrow-lg {
-  font-size: 1.6rem; font-weight: 800; letter-spacing: 0;
-  text-transform: none; margin-bottom: 14px;
+  font-size: 1.5rem; font-weight: 800; letter-spacing: 0;
+  text-transform: none; margin-bottom: 14px; color: var(--blue);
 }
+.eyebrow-lg::before { display: none; }
 
 /* רשת כרטיסים */
 .grid { display: grid; gap: 22px; }
@@ -213,8 +234,8 @@ section { padding: 70px 0; }
 }
 .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .card .ico {
-  width: 58px; height: 58px; border-radius: 15px;
-  background: rgba(124, 58, 237, 0.09);
+  width: 58px; height: 58px; border-radius: var(--radius);
+  background: rgba(37, 99, 235, 0.08);
   display: grid; place-items: center; margin-bottom: 18px;
 }
 .card .ico svg { width: 30px; height: 30px; display: block; }
@@ -408,8 +429,8 @@ section { padding: 70px 0; }
   display: flex; gap: 16px; align-items: flex-start;
 }
 .notice-box .n-ico {
-  flex: 0 0 auto; width: 42px; height: 42px; border-radius: 12px;
-  background: rgba(124, 58, 237, 0.09); display: grid; place-items: center;
+  flex: 0 0 auto; width: 42px; height: 42px; border-radius: var(--radius);
+  background: rgba(37, 99, 235, 0.08); display: grid; place-items: center;
 }
 .notice-box .n-ico svg { width: 22px; height: 22px; }
 .notice-box h3 { font-size: 1.05rem; margin-bottom: 6px; }
@@ -457,8 +478,8 @@ section { padding: 70px 0; }
    בלוג — כרטיסי מאמרים, תגיות ומטא
    ========================================================= */
 .post-tag {
-  display: inline-block; background: rgba(124, 58, 237, 0.09);
-  color: var(--purple); font-weight: 700; font-size: .78rem;
+  display: inline-block; background: rgba(37, 99, 235, 0.08);
+  color: var(--blue); font-weight: 700; font-size: .78rem;
   padding: 3px 11px; border-radius: 999px;
 }
 .post-meta { color: var(--muted); font-size: .88rem; margin: 12px 0; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
@@ -583,7 +604,7 @@ html[dir="ltr"] .prose ol { padding-inline-start: 22px; }
 }
 .analysis-list li.an-good { border-inline-start-color: #22c55e; background: #f0fdf4; }
 .analysis-list li.an-warn { border-inline-start-color: #f59e0b; background: #fffbeb; }
-.analysis-list li.an-neutral { border-inline-start-color: var(--blue); background: #f5f3ff; }
+.analysis-list li.an-neutral { border-inline-start-color: var(--blue); background: #eef3ff; }
 
 /* --- הבהרה --- */
 .data-note {
@@ -715,6 +736,18 @@ html[dir="ltr"] .prose ol { padding-inline-start: 22px; }
 @media (prefers-reduced-motion: reduce) {
   .bw-seg, .bw-center-ico, .bw-item, .bw-ico { transition: none; }
 }
+
+/* פלטת גלגל היתרונות — מדרג כחול מונוכרומטי מגובש (במקום צבעוניות מעורבת).
+   דורס את ה-fill המוטמע ב-SVG ואת צבע ההדגשה ש-JS מגדיר (--bw-active). */
+.bw-seg:nth-of-type(1) { fill: #1d4ed8; }
+.bw-seg:nth-of-type(2) { fill: #2563eb; }
+.bw-seg:nth-of-type(3) { fill: #3b82f6; }
+.bw-seg:nth-of-type(4) { fill: #60a5fa; }
+.bw-seg:nth-of-type(5) { fill: #93c5fd; }
+.bw-seg:nth-of-type(6) { fill: #bfdbfe; }
+.bw-center-ico { color: var(--blue) !important; }
+.benefits-wheel.bw-ready .bw-item.active .bw-ico,
+.benefits-wheel.bw-ready .bw-item.active .bw-t { color: var(--blue) !important; }
 
 /* =========================================================
    מסלול השלבים ב"איך זה עובד" (how-it-works.html)
