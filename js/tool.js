@@ -4,8 +4,7 @@
    ========================================================= */
 
 // פלטת צבעים לנתחי הגרף (כחול→סגול + גוונים משלימים)
-const PALETTE = ["#4f46e5", "#14b8a6", "#f59e0b", "#ec4899", "#22c55e", "#8b5cf6",
-                 "#3b82f6", "#ef4444", "#06b6d4", "#a855f7"];
+const PALETTE = ["#5B8CFF","#3DDBC7","#FBBF24","#F472B6","#4ADE80","#A78BFA","#38BDF8","#F87171","#2DD4BF","#E2E8F0"];
 
 // סוגי נכסים מוצעים כברירת מחדל (המשתמש יכול לשנות שם)
 const DEFAULT_ASSETS = [
@@ -98,7 +97,7 @@ function drawDonut(items, total) {
 
   if (total <= 0) {
     return `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="גרף ריק">
-      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="${stroke}"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="${stroke}"/>
     </svg>`;
   }
 
@@ -118,7 +117,7 @@ function drawDonut(items, total) {
   }).join("");
 
   return `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="התפלגות ההון העצמי">
-    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#f1f5f9" stroke-width="${stroke}"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="${stroke}"/>
     ${arcs}
   </svg>`;
 }
