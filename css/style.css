@@ -109,7 +109,7 @@ strong, b { color: var(--ink); font-weight: 600; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
 /* מספרים מיושרים לעמודות */
-.net-worth-value, .metric-val, .amount, .hamt, .bar-val, .lg-pct, .hp-v, .hp-amt { font-variant-numeric: tabular-nums; }
+.net-worth-value, .metric-val, .amount, .hamt, .bar-val, .lg-pct { font-variant-numeric: tabular-nums; }
 
 /* עוטף מרכזי שמגביל רוחב וממרכז תוכן */
 .container {
@@ -249,61 +249,57 @@ strong, b { color: var(--ink); font-weight: 600; }
 .hero-grid { display: grid; grid-template-columns: 1fr 1.04fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
 .hero-visual { display: flex; justify-content: center; min-width: 0; }
 
-/* ויזואל ישן (עוגה) — נשמר למקרה שמופיע בעמוד כלשהו */
+/* ---------- ויזואל ה-hero: טבעת מסתובבת + קו צמיחה עולה ----------
+   הטבעת מסמלת את פילוח ההון; הקו מאחוריה מסמל את הצמיחה לאורך זמן.
+   הקו "נכתב" פעם אחת בטעינה, הטבעת מסתובבת לאט, והנקודה בקצה פועמת. */
 .hero-viz {
-  width: 100%; max-width: 400px; aspect-ratio: 1;
-  background: linear-gradient(180deg, var(--panel-2), var(--panel));
-  border: 1px solid var(--line-2); border-radius: 18px; box-shadow: var(--shadow);
-  display: grid; place-items: center; padding: 30px;
-}
-.hero-viz svg { width: 100%; height: auto; }
-
-/* ---------- פאנל לוח ההון (המחשה עם נתוני דוגמה) ---------- */
-.hp-stage { position: relative; width: 100%; max-width: 560px; }
-.hp-stage::before {
-  content: ""; position: absolute; inset: 8% 6% -4% 6%; z-index: 0;
-  background: radial-gradient(closest-side, rgba(91, 140, 255, 0.32), transparent);
-  filter: blur(30px);
-}
-.hp {
-  position: relative; z-index: 1;
-  background: linear-gradient(180deg, var(--panel-2), var(--panel));
-  border: 1px solid var(--line-2); border-radius: 18px;
+  position: relative; isolation: isolate; overflow: hidden;
+  width: 100%; max-width: 440px; aspect-ratio: 1;
+  background:
+    radial-gradient(70% 55% at 50% 40%, rgba(91, 140, 255, 0.14), transparent 70%),
+    linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line-2); border-radius: 22px;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 50px 90px -40px rgba(0, 0, 0, 0.9);
-  overflow: hidden;
+  transition: transform .35s ease, border-color .35s ease;
 }
-.hp-bar { display: flex; align-items: center; gap: 10px; padding: 13px 18px; border-bottom: 1px solid var(--line); }
-.hp-t { color: var(--ink); font-size: .9rem; font-weight: 500; }
-.hp-live {
-  display: inline-flex; align-items: center; gap: 7px;
-  font-family: var(--mono); font-size: .7rem; letter-spacing: .04em; color: var(--accent-2);
-  border: 1px solid rgba(61, 219, 199, 0.28); background: rgba(61, 219, 199, 0.07);
-  border-radius: 999px; padding: 1px 9px;
+.hero-viz:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, 0.2); }
+
+.hv-donut {
+  position: absolute; z-index: 2; width: 68%; height: auto; left: 16%; top: 8%;
+  filter: drop-shadow(0 14px 30px rgba(91, 140, 255, 0.28));
 }
-.hp-live i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 8px var(--accent-2); }
-.hp-seg {
-  margin-inline-start: auto; display: flex; gap: 2px; direction: ltr;
-  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); border-radius: 8px; padding: 2px;
+.hv-trend { position: absolute; z-index: 1; left: 0; bottom: 0; width: 100%; height: 42%; display: block; }
+.hv-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hv-draw 1.8s cubic-bezier(.4, 0, .2, 1) .3s forwards; }
+
+/* הנקודה בקצה הקו: x=505/520, y=20/150 בתוך שטח הגרף (42% מגובה הכרטיס) */
+.hv-dot {
+  position: absolute; z-index: 1; width: 10px; height: 10px; border-radius: 50%;
+  left: calc(97.1% - 5px); bottom: calc(36.4% - 5px);
+  background: var(--accent-2);
+  box-shadow: 0 0 0 6px rgba(61, 219, 199, 0.14), 0 0 16px var(--accent-2);
+  opacity: 0; animation: hv-in .4s ease 2s forwards, hv-pulse 2.6s ease-in-out 2.4s infinite;
 }
-.hp-seg span { font-family: var(--mono); font-size: .7rem; color: var(--muted); padding: 2px 9px; border-radius: 6px; }
-.hp-seg span.on { background: var(--elev); color: var(--ink); box-shadow: 0 0 0 1px var(--line-2) inset; }
-.hp-body { padding: 20px 20px 22px; }
-.hp-label { font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.hp-worth { display: flex; align-items: baseline; gap: 12px; margin-top: 6px; flex-wrap: wrap; }
-.hp-v { font-size: clamp(2rem, 3.4vw, 2.6rem); font-weight: 600; letter-spacing: -0.03em; color: var(--ink); direction: ltr; line-height: 1.15; }
-.hp-delta {
-  font-family: var(--mono); font-size: .75rem; color: var(--accent-2); direction: ltr;
-  background: rgba(61, 219, 199, 0.08); border: 1px solid rgba(61, 219, 199, 0.22);
+.hv-delta {
+  position: absolute; z-index: 3; right: 4%; bottom: calc(36.4% + 16px);
+  font-family: var(--mono); font-size: .74rem; color: var(--accent-2); direction: ltr;
+  background: rgba(61, 219, 199, 0.08); border: 1px solid rgba(61, 219, 199, 0.24);
   border-radius: 6px; padding: 1px 8px;
+  opacity: 0; animation: hv-in .4s ease 2.1s forwards;
 }
-.hp-chart { display: block; width: 100%; height: 140px; margin: 14px 0 18px; }
-.hp-rows { display: grid; gap: 11px; border-top: 1px solid var(--line); padding-top: 16px; }
-.hp-row { display: grid; grid-template-columns: 118px 1fr 92px; align-items: center; gap: 14px; font-size: .85rem; }
-.hp-lab { display: flex; align-items: center; gap: 9px; color: var(--text); white-space: nowrap; }
-.hp-sw { width: 8px; height: 8px; border-radius: 2px; flex: none; }
-.hp-track { height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
-.hp-fill { display: block; height: 100%; border-radius: 999px; }
-.hp-amt { font-family: var(--mono); font-size: .78rem; color: var(--ink); text-align: left; direction: ltr; }
+
+@keyframes hero-spin { to { transform: rotate(360deg); } }
+@keyframes hero-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes hv-draw { to { stroke-dashoffset: 0; } }
+@keyframes hv-in { to { opacity: 1; } }
+@keyframes hv-pulse { 0%, 100% { box-shadow: 0 0 0 6px rgba(61, 219, 199, 0.14), 0 0 16px var(--accent-2); } 50% { box-shadow: 0 0 0 10px rgba(61, 219, 199, 0.05), 0 0 22px var(--accent-2); } }
+.hero-ring { transform-box: view-box; transform-origin: 110px 110px; animation: hero-spin 42s linear infinite; }
+.hero-viz .dot-a { animation: hero-bob 6s ease-in-out infinite; }
+.hero-viz .dot-b { animation: hero-bob 7.5s ease-in-out infinite .8s; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-ring, .hero-viz .dot-a, .hero-viz .dot-b, .hv-dot { animation: none; }
+  .hv-line { animation: none; stroke-dashoffset: 0; }
+  .hv-dot, .hv-delta { animation: none; opacity: 1; }
+}
 
 /* =========================================================
    מקטעים כלליים (Sections)
@@ -539,7 +535,7 @@ section { padding: clamp(64px, 8vw, 104px) 0; }
   .nav-toggle { display: block; }
   .grid-3, .grid-2 { grid-template-columns: 1fr; }
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-viz { max-width: 300px; }
+  .hero-viz { max-width: 340px; }
   .tool-wrap { grid-template-columns: 1fr; }
   .result-panel { position: static; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -549,7 +545,6 @@ section { padding: clamp(64px, 8vw, 104px) 0; }
   .asset-row { grid-template-columns: 14px 1fr; grid-auto-rows: auto; }
   .asset-row .amount { grid-column: 2; }
   .asset-del { grid-column: 2; justify-self: start; }
-  .hp-row { grid-template-columns: 96px 1fr 80px; gap: 10px; }
 }
 
 /* =========================================================
@@ -665,7 +660,6 @@ html[dir="ltr"] .faq-q,
 html[dir="ltr"] .legend { text-align: left; }
 html[dir="ltr"] .prose ul,
 html[dir="ltr"] .prose ol { padding-inline-start: 22px; }
-html[dir="ltr"] .hp-amt { text-align: right; }
 
 /* בעברית: אין ריווח אותיות (הוא מפרק מילים עבריות), והתוויות נכתבות ב-Rubik.
    הריווח הרחב והמונו נשארים רק בעמודי האנגלית. */
