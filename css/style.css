@@ -329,11 +329,12 @@ section { padding: clamp(64px, 8vw, 104px) 0; }
 }
 /* הגרסה ה"גדולה" (דף הבית): כותרת-על בולטת, בלי קו לצידה,
    בגודל שמתאים לכותרת הראשית (h1 עד 4rem, h2 עד 2.6rem) */
-.eyebrow.eyebrow-lg {
+/* חל על כל כותרות-העל באתר (דף הבית, אודות...), חוץ מהגלולה שבראש דף הבית */
+.eyebrow:not(.eyebrow-hero) {
   font-family: var(--sans); font-size: clamp(1.2rem, 1.8vw, 1.45rem); font-weight: 500;
   letter-spacing: -0.01em; text-transform: none; margin-bottom: 12px;
 }
-.eyebrow.eyebrow-lg::before { display: none; }
+.eyebrow:not(.eyebrow-hero)::before { display: none; }
 
 /* רשת כרטיסים */
 .grid { display: grid; gap: 18px; }
@@ -678,7 +679,6 @@ html[dir="rtl"] .so-center-label,
 html[dir="rtl"] .so-center-total {
   font-family: var(--sans); letter-spacing: 0; text-transform: none;
 }
-html[dir="rtl"] .eyebrow:not(.eyebrow-lg) { font-size: .86rem; font-weight: 500; }
 html[dir="rtl"] .footer-col h4 { font-size: .8rem; color: var(--muted); }
 html[dir="rtl"] .net-worth-label { font-size: .86rem; }
 
