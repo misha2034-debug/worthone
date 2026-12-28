@@ -50,7 +50,7 @@ function renderRows() {
     row.className = "asset-row";
     row.innerHTML = `
       <span class="asset-dot" style="background:${color}"></span>
-      <input type="text" class="name" value="${asset.name}"
+      <input type="text" class="name" value="${woEsc(asset.name)}"
              placeholder="Asset name" aria-label="Asset name">
       <input type="number" class="amount" value="${asset.amount}"
              placeholder="0 ₪" step="any" ${i === 0 ? "" : 'min="0" inputmode="decimal"'} aria-label="Amount">
@@ -115,6 +115,21 @@ function drawDonut(items, total) {
   </svg>`;
 }
 
+/* ---------- Helpers: count-up, tracker update, text escaping ---------- */
+// Show net worth as a counting number (main.js), or directly if unavailable
+function woShowTotal(total) {
+  const el = $("#net-worth");
+  if (window.woCountUp) window.woCountUp(el, total, fmt);
+  else el.textContent = fmt(total);
+}
+// Notify tracker.js of the latest state: total + positive assets
+function woNotify(total, items) {
+  window.woState = { total, items };
+  window.dispatchEvent(new CustomEvent("wo:update", { detail: window.woState }));
+}
+// Keep asset names from being parsed as HTML
+const woEsc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
 /* ---------- Core calculation + view update ---------- */
 function update() {
   saveAssets(); // auto-save on every change
@@ -129,7 +144,7 @@ function update() {
   const items = parsed.filter((a) => a.value > 0);
   const positiveTotal = items.reduce((sum, a) => sum + a.value, 0);
 
-  $("#net-worth").textContent = fmt(total);
+  woShowTotal(total);
 
   const donut = $("#donut");
   const legend = $("#legend");
@@ -137,6 +152,7 @@ function update() {
   if (items.length === 0) {
     donut.innerHTML = drawDonut([], 0);
     legend.innerHTML = `<p class="empty-state">Enter your amounts and see how much you're worth here</p>`;
+    woNotify(total, items);
     return;
   }
 
@@ -149,10 +165,11 @@ function update() {
       const pct = ((it.value / positiveTotal) * 100).toFixed(1);
       return `<div class="legend-item">
         <span class="dot" style="background:${it.color}"></span>
-        <span class="lg-name">${it.name}</span>
+        <span class="lg-name">${woEsc(it.name)}</span>
         <span class="lg-pct">${fmt(it.value)} · ${pct}%</span>
       </div>`;
     }).join("");
+  woNotify(total, items);
 }
 
 /* ---------- Reset: clear saved data and restore defaults ---------- */

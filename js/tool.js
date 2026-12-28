@@ -54,7 +54,7 @@ function renderRows() {
     row.className = "asset-row";
     row.innerHTML = `
       <span class="asset-dot" style="background:${color}"></span>
-      <input type="text" class="name" value="${asset.name}"
+      <input type="text" class="name" value="${woEsc(asset.name)}"
              placeholder="שם הנכס" aria-label="שם הנכס">
       <input type="number" class="amount" value="${asset.amount}"
              placeholder="0 ₪" step="any" ${i === 0 ? "" : 'min="0" inputmode="decimal"'} aria-label="סכום">
@@ -122,6 +122,21 @@ function drawDonut(items, total) {
   </svg>`;
 }
 
+/* ---------- עזרים: מספר רץ, עדכון המעקב, הגנה על טקסט ---------- */
+// מציג את ההון העצמי כמספר שנספר (main.js), או ישירות אם הפונקציה לא קיימת
+function woShowTotal(total) {
+  const el = $("#net-worth");
+  if (window.woCountUp) window.woCountUp(el, total, fmt);
+  else el.textContent = fmt(total);
+}
+// מודיע לקובץ המעקב (tracker.js) על המצב העדכני: סך הכל + הנכסים החיוביים
+function woNotify(total, items) {
+  window.woState = { total, items };
+  window.dispatchEvent(new CustomEvent("wo:update", { detail: window.woState }));
+}
+// מונע משמות נכסים להתפרש כקוד HTML
+const woEsc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
 /* ---------- חישוב מרכזי + עדכון התצוגה ---------- */
 function update() {
   saveAssets(); // שמירה אוטומטית בכל שינוי
@@ -139,7 +154,7 @@ function update() {
   const positiveTotal = items.reduce((sum, a) => sum + a.value, 0);
 
   // ההון העצמי הכולל
-  $("#net-worth").textContent = fmt(total);
+  woShowTotal(total);
 
   const donut = $("#donut");
   const legend = $("#legend");
@@ -147,6 +162,7 @@ function update() {
   if (items.length === 0) {
     donut.innerHTML = drawDonut([], 0);
     legend.innerHTML = `<p class="empty-state">הזינו את הסכומים וכאן תראו כמה אתם שווים</p>`;
+    woNotify(total, items);
     return;
   }
 
@@ -160,10 +176,11 @@ function update() {
       const pct = ((it.value / positiveTotal) * 100).toFixed(1);
       return `<div class="legend-item">
         <span class="dot" style="background:${it.color}"></span>
-        <span class="lg-name">${it.name}</span>
+        <span class="lg-name">${woEsc(it.name)}</span>
         <span class="lg-pct">${fmt(it.value)} · ${pct}%</span>
       </div>`;
     }).join("");
+  woNotify(total, items);
 }
 
 /* ---------- איפוס: מחיקת השמירה וחזרה לברירת המחדל ---------- */

@@ -1,5 +1,51 @@
 /* main.js — קוד משותף לכל הדפים */
 
+/* --- מספרים שרצים (Count-up) ---
+   woCountUp(el, to, format): מציג מספר שנספר בהדרגה אל הערך החדש.
+   - בפעם הראשונה: מתחיל מ-0, ורק כשהאלמנט נכנס למסך.
+   - בעדכונים הבאים (למשל תוך כדי הקלדה): אנימציה קצרה מהערך הקודם לחדש.
+   - מכבד העדפת "פחות תנועה": מציג את הערך מיד. */
+window.woCountUp = function (el, to, format) {
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el._woTarget = to;
+  if (reduce || !("requestAnimationFrame" in window)) { el._woVal = to; el.textContent = format(to); return; }
+
+  const run = () => {
+    const from = el._woVal || 0;
+    const first = !el._woStarted;
+    el._woStarted = true;
+    if (from === to) { el.textContent = format(to); return; }
+    const dur = first ? 1100 : 450;
+    const t0 = performance.now();
+    cancelAnimationFrame(el._woRaf);
+    const ease = (t) => 1 - Math.pow(1 - t, 3); // מאט לקראת הסוף
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / dur);
+      const v = from + (to - from) * ease(t);
+      el._woVal = v;
+      el.textContent = format(t < 1 ? Math.round(v) : to);
+      if (t < 1) el._woRaf = requestAnimationFrame(step);
+      else el._woVal = to;
+    };
+    el._woRaf = requestAnimationFrame(step);
+  };
+
+  if (el._woStarted || !("IntersectionObserver" in window)) { run(); return; }
+  // עדיין לא הוצג: מחכים שייכנס למסך (פעם אחת)
+  el.textContent = format(0);
+  if (el._woWaiting) return;
+  el._woWaiting = true;
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) {
+      io.disconnect();
+      el._woWaiting = false;
+      to = el._woTarget; // הערך העדכני ביותר
+      run();
+    }
+  }, { threshold: 0.3 });
+  io.observe(el);
+};
+
 // --- תפריט נייד: פתיחה/סגירה בלחיצה על כפתור ההמבורגר ---
 document.addEventListener("DOMContentLoaded", () => {
   const toggle = document.querySelector(".nav-toggle");
