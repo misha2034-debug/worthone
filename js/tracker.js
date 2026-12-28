@@ -304,7 +304,7 @@
   const C = { bg: "#090B10", ink: "#F2F4F8", text: "#B9C0CC", muted: "#7C8494", line: "rgba(255,255,255,0.08)",
               accent: "#5B8CFF", accent2: "#3DDBC7", good: "#4ADE80", bad: "#F87171" };
   const SANS = "Rubik, Heebo, 'Segoe UI', Arial, sans-serif";
-  const MONO = "'IBM Plex Mono', Consolas, monospace";
+  const MONO = SANS; // מספרים באותו גופן מעוגל של האתר (Rubik)
 
   // כתיבת טקסט עם כיוון נכון (עברית מימין לשמאל, מספרים תמיד משמאל לימין)
   function txt(ctx, s, x, y, font, color, align, dir) {
@@ -331,7 +331,7 @@
     try {
       await Promise.all([
         document.fonts.load(`600 64px Rubik`), document.fonts.load(`400 30px Rubik`),
-        document.fonts.load(`500 26px "IBM Plex Mono"`),
+        document.fonts.load(`500 26px Rubik`),
       ]);
     } catch (e) { /* ממשיכים עם גופן חלופי */ }
 
